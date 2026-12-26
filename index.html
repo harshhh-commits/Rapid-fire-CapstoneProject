@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RAPID FIRE — Timed Trivia Game</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="ambient-bg" aria-hidden="true"></div>
+
+  <main class="app-shell">
+    <!-- START SCREEN -->
+    <section id="startScreen" class="screen active">
+      <div class="top-meta">
+        <span class="pill">10 QUESTIONS</span>
+        <span class="pill">15S / QUESTION</span>
+      </div>
+
+      <h1 class="hero-title">RAPID<br /><span>FIRE.</span></h1>
+      <p class="hero-sub">
+        Fast-paced trivia across Cricket, Tech, Anime &amp; Pop Culture. Beat the clock, build your streak, and claim the top score.
+      </p>
+
+      <div class="record-card">
+        <div>
+          <span class="label">ALL-TIME BEST</span>
+          <strong id="startHighScore" class="record-val">0 / 1000</strong>
+        </div>
+        <div class="divider"></div>
+        <div>
+          <span class="label">BEST STREAK</span>
+          <strong id="startBestStreak" class="record-val">0x</strong>
+        </div>
+      </div>
+
+      <button id="startBtn" class="primary-btn">
+        <span>Start Game</span>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+      </button>
+    </section>
+
+    <!-- QUIZ SCREEN -->
+    <section id="quizScreen" class="screen">
+      <header class="hud">
+        <div class="hud-left">
+          <span class="label">QUESTION</span>
+          <div class="q-counter"><span id="qCurrent">01</span><span class="muted">/10</span></div>
+        </div>
+
+        <div class="timer-wrap" id="timerWrap">
+          <svg class="timer-ring" width="56" height="56" viewBox="0 0 56 56">
+            <circle class="ring-track" cx="28" cy="28" r="24" />
+            <circle id="ringProgress" class="ring-fill" cx="28" cy="28" r="24" />
+          </svg>
+          <span id="timerText" class="timer-num">15</span>
+        </div>
+
+        <div class="hud-right">
+          <span class="label">SCORE</span>
+          <div id="liveScore" class="score-num">0</div>
+        </div>
+      </header>
+
+      <div class="progress-segments" id="progressSegments" aria-hidden="true"></div>
+
+      <article id="questionCard" class="question-card">
+        <div class="card-meta">
+          <span id="categoryTag" class="cat-tag">CRICKET</span>
+          <span id="streakBadge" class="streak-badge hidden">🔥 2x STREAK</span>
+        </div>
+
+        <h2 id="questionText" class="question-text">Loading question...</h2>
+
+        <div id="optionsGrid" class="options-grid" role="group" aria-label="Answer choices"></div>
+      </article>
+
+      <footer class="quiz-footer">
+        <div id="feedbackNote" class="feedback-note">Select an answer before time runs out</div>
+        <button id="nextBtn" class="next-btn hidden">
+          <span>Next</span>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+        </button>
+      </footer>
+    </section>
+
+    <!-- RESULTS SCREEN -->
+    <section id="resultScreen" class="screen">
+      <div class="top-meta">
+        <span id="newRecordBadge" class="pill accent hidden">★ NEW HIGH SCORE</span>
+        <span id="rankTag" class="pill">SHARP SHOOTER</span>
+      </div>
+
+      <h2 class="result-title">Session Complete.</h2>
+
+      <div class="final-score-box">
+        <span class="label">FINAL SCORE</span>
+        <div id="finalScoreDisplay" class="final-score">0</div>
+        <p id="accuracyText" class="accuracy-sub">0 of 10 correct · Best Streak 0x</p>
+      </div>
+
+      <div class="stats-grid">
+        <div class="stat-tile">
+          <span class="label">CORRECT</span>
+          <strong id="statCorrect" class="stat-val safe">0</strong>
+        </div>
+        <div class="stat-tile">
+          <span class="label">MISSED / TIMEOUT</span>
+          <strong id="statWrong" class="stat-val warn">0</strong>
+        </div>
+        <div class="stat-tile">
+          <span class="label">HIGH SCORE</span>
+          <strong id="statBest" class="stat-val">0</strong>
+        </div>
+      </div>
+
+      <div id="reviewList" class="review-list"></div>
+
+      <button id="restartBtn" class="primary-btn">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
+        <span>Play Again (Shuffled)</span>
+      </button>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
